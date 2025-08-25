@@ -1,0 +1,304 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Logical Labada Per Day + Budget Era With Levothyroxine</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+        .calendar-day {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 50%;
+            margin: 2px;
+        }
+        .calendar-day:hover {
+            background-color: #e0e0e0;
+        }
+        .green-flag {
+            color: #22c55e;
+        }
+        .red-flag {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Commandment Component
+        const Commandment = ({ number, text }) => (
+            <div className="bg-white p-4 rounded-lg shadow-md mb-4">
+                <button 
+                    onClick={() => speakText(`Commandment ${number}: ${text}`)}
+                    className="w-full text-left font-bold text-lg text-blue-600 hover:text-blue-800"
+                >
+                    {number}. {text}
+                </button>
+            </div>
+        );
+
+        // Calendar Day Component
+        const CalendarDay = ({ day, month, events, onClick }) => (
+            <div 
+                className="calendar-day bg-white border border-gray-200"
+                onClick={() => onClick(day, month)}
+            >
+                {day}
+            </div>
+        );
+
+        // Week Row Component
+        const WeekRow = ({ days }) => (
+            <div className="flex justify-center my-2">
+                {days.map((day, index) => (
+                    <CalendarDay key={index} {...day} />
+                ))}
+            </div>
+        );
+
+        // Main App Component
+        const App = () => {
+            const [activeTab, setActiveTab] = useState("commandments");
+
+            const speakText = (text) => {
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'en-US';
+                    speechSynthesis.speak(utterance);
+                } else {
+                    console.log("Speech synthesis not supported");
+                }
+            };
+
+            // Commandments data
+            const commandments = [
+                "Separate whites from colors to prevent bleeding",
+                "Check garment labels for washing instructions",
+                "Use appropriate water temperature for fabric types",
+                "Don’t overload the washing machine",
+                "Pre-treat stains before washing",
+                "Use correct amount of detergent",
+                "Avoid fabric softeners on certain materials",
+                "Hang dry delicate items",
+                "Clean lint filter after every use",
+                "Fold clothes promptly to reduce wrinkles"
+            ];
+
+            // Generate calendar weeks
+            const generateWeeks = (startDay, totalDays) => {
+                let weeks = [];
+                let currentDay = startDay;
+                let week = [];
+                
+                for (let i = 1; i <= totalDays; i++) {
+                    week.push({
+                        day: i,
+                        month: "October",
+                        events: []
+                    });
+                    
+                    if (week.length === 7 || i === totalDays) {
+                        weeks.push(week);
+                        week = [];
+                    }
+                }
+                
+                return weeks;
+            };
+
+            const laundryWeeks = generateWeeks(1, 31);
+            const levothyroxineWeeks = generateWeeks(1, 31);
+            const jowaWeeks = generateWeeks(1, 31);
+
+            return (
+                <div className="container mx-auto px-4 py-8 max-w-4xl">
+                    <h1 className="text-3xl font-bold text-center mb-8">10 Logical Labada Per Day + Budget Era With Levothyroxine</h1>
+                    
+                    {/* Navigation Tabs */}
+                    <div className="flex justify-center mb-6">
+                        <div className="inline-flex rounded-md overflow-hidden">
+                            <button 
+                                className={`px-4 py-2 ${activeTab === "commandments" ? "bg-blue-600 text-white" : "bg-gray-200"}`}
+                                onClick={() => setActiveTab("commandments")}
+                            >
+                                Commandments
+                            </button>
+                            <button 
+                                className={`px-4 py-2 ${activeTab === "laundry" ? "bg-blue-600 text-white" : "bg-gray-200"}`}
+                                onClick={() => setActiveTab("laundry")}
+                            >
+                                Laundry Schedule
+                            </button>
+                            <button 
+                                className={`px-4 py-2 ${activeTab === "levothyroxine" ? "bg-blue-600 text-white" : "bg-gray-200"}`}
+                                onClick={() => setActiveTab("levothyroxine")}
+                            >
+                                Levothyroxine
+                            </button>
+                            <button 
+                                className={`px-4 py-2 ${activeTab === "relationships" ? "bg-blue-600 text-white" : "bg-gray-200"}`}
+                                onClick={() => setActiveTab("relationships")}
+                            >
+                                Relationships
+                            </button>
+                            <button 
+                                className={`px-4 py-2 ${activeTab === "summary" ? "bg-blue-600 text-white" : "bg-gray-200"}`}
+                                onClick={() => setActiveTab("summary")}
+                            >
+                                Summary
+                            </button>
+                        </div>
+                    </div>
+                    
+                    {/* Content based on active tab */}
+                    {activeTab === "commandments" && (
+                        <div>
+                            <h2 className="text-2xl font-semibold mb-4">10 Commandments of Laundry</h2>
+                            {commandments.map((cmd, idx) => (
+                                <Commandment key={idx} number={idx+1} text={cmd} />
+                            ))}
+                        </div>
+                    )}
+                    
+                    {activeTab === "laundry" && (
+                        <div>
+                            <h2 className="text-2xl font-semibold mb-4">Laundry Schedule</h2>
+                            <p className="mb-4">Click on any date to hear laundry instructions for that day.</p>
+                            
+                            {/* Sample table for Wed-Fri first week */}
+                            <div className="overflow-x-auto mb-6">
+                                <table className="min-w-full bg-white border border-gray-200">
+                                    <thead>
+                                        <tr className="bg-gray-100">
+                                            <th className="py-2 px-4 border-b">Wednesday</th>
+                                            <th className="py-2 px-4 border-b">Thursday</th>
+                                            <th className="py-2 px-4 border-b">Friday</th>
+                                            <th className="py-2 px-4 border-b">Saturday</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td className="py-2 px-4 border-b">
+                                                <div className="flex items-center">
+                                                    <i className="fas fa-shopping-basket mr-2 red-flag"></i>
+                                                    <span>Leave laundry basket outside closet</span>
+                                                </div>
+                                            </td>
+                                            <td className="py-2 px-4 border-b">
+                                                <div className="flex items-center">
+                                                    <i className="fas fa-lock green-flag mr-2"></i>
+                                                    <span>Put all clean clothes inside locked closet</span>
+                                                </div>
+                                            </td>
+                                            <td className="py-2 px-4 border-b">
+                                                <div className="flex items-center">
+                                                    <i className="fas fa-home green-flag mr-2"></i>
+                                                    <span>Clean home thoroughly</span>
+                                                </div>
+                                            </td>
+                                            <td className="py-2 px-4 border-b">
+                                                <div className="flex items-center">
+                                                    <i className="fas fa-box-open red-flag mr-2"></i>
+                                                    <span>Leave dirty clothes in laundry basket</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            {/* Calendar */}
+                            <div className="mt-8">
+                                <h3 className="text-xl font-semibold mb-4">October Calendar</h3>
+                                <div className="grid grid-cols-7 gap-1 mb-2">
+                                    {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+                                        <div key={day} className="text-center font-medium">{day}</div>
+                                    ))}
+                                </div>
+                                
+                                {laundryWeeks.map((week, weekIdx) => (
+                                    <WeekRow key={weekIdx} days={week} />
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                    
+                    {activeTab === "levothyroxine" && (
+                        <div>
+                            <h2 className="text-2xl font-semibold mb-4">Levothyroxine Schedule</h2>
+                            <p className="mb-4">Take one pill every morning at 8 AM. Click on any date to confirm.</p>
+                            
+                            <div className="mt-8">
+                                <h3 className="text-xl font-semibold mb-4">October Calendar</h3>
+                                <div className="grid grid-cols-7 gap-1 mb-2">
+                                    {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+                                        <div key={day} className="text-center font-medium">{day}</div>
+                                    ))}
+                                </div>
+                                
+                                {levothyroxineWeeks.map((week, weekIdx) => (
+                                    <WeekRow key={weekIdx} days={week} />
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                    
+                    {activeTab === "relationships" && (
+                        <div>
+                            <h2 className="text-2xl font-semibold mb-4">Relationship Calendar</h2>
+                            <p className="mb-4">Track your relationships throughout the month. Click on any date to hear details.</p>
+                            
+                            <div className="mt-8">
+                                <h3 className="text-xl font-semibold mb-4">October Calendar</h3>
+                                <div className="grid grid-cols-7 gap-1 mb-2">
+                                    {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+                                        <div key={day} className="text-center font-medium">{day}</div>
+                                    ))}
+                                </div>
+                                
+                                {jowaWeeks.map((week, weekIdx) => (
+                                    <WeekRow key={weekIdx} days={week} />
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                    
+                    {activeTab === "summary" && (
+                        <div>
+                            <h2 className="text-2xl font-semibold mb-4">Summary of Lessons Learned</h2>
+                            <p className="mb-4">Click below to hear a summary of what you've learned from following the 10 commandments, laundry schedule, medication routine, and relationship tracking.</p>
+                            
+                            <div className="bg-white p-6 rounded-lg shadow-md">
+                                <button 
+                                    onClick={() => speakText("Lessons learned: Following a structured laundry routine helps maintain cleanliness and order. Taking medication consistently is crucial for health management. Tracking relationships provides insights into personal connections and growth over time.")}
+                                    className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded"
+                                >
+                                    Play Summary
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
